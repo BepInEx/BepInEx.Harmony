@@ -9,6 +9,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="HarmonyX" Version="2.0.6" PrivateAssets="all"/>
+        <PackageReference Include="HarmonyX" Version="2.16.1" PrivateAssets="all"/>
     </ItemGroup>
 </Project>

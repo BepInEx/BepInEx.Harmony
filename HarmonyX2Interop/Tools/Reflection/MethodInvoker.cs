@@ -1,6 +1,9 @@
+extern alias hx;
+
 using System.Reflection;
 using System.Reflection.Emit;
-using MonoMod.Utils;
+using HxFastInvokeHandler = hx::HarmonyLib.FastInvokeHandler;
+using HxMethodInvoker = hx::HarmonyLib.MethodInvoker;
 
 namespace HarmonyLib
 {
@@ -56,7 +59,7 @@ namespace HarmonyLib
         /// <returns>The fast invocation handler</returns>
         public FastInvokeHandler Handler(MethodInfo methodInfo, Module module)
         {
-            var result = methodInfo.GetFastDelegate(directBoxValueAccess);
+            HxFastInvokeHandler result = HxMethodInvoker.GetHandler(methodInfo, directBoxValueAccess);
             return (target, parameters) => result(target, parameters);
         }
 
